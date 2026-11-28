@@ -5,9 +5,9 @@ import projects from "../data/projects.json";
 import { organizationLd } from "../lib/seo";
 
 const slides = [
-  { file: "rooftop-plant", caption: "Rooftop plant and chilled-water systems" },
-  { file: "site-build", caption: "Turn-key installation on the building" },
-  { file: "outdoor-units", caption: "Outdoor equipment in service" },
+  { file: "rooftop-plant", caption: "Rooftop Plant" },
+  { file: "vrf-outdoor", caption: "VRF Outdoor Units" },
+  { file: "condenser", caption: "Outdoor Condensing Units" },
 ];
 const featured = [
   productsFor("aux").find((item) => item.slug === "arv-7-series"),
@@ -39,9 +39,9 @@ const loop = [...clients, ...clients];
   <section class="hero" data-hero>
     {
       slides.map((slide, index) => (
-        <div class:list={["hero-slide", index === 0 && "is-on"]} data-slide>
+        <div class:list={["hero-slide", index === 0 && "is-on"]} data-slide data-caption={slide.caption}>
           <video autoplay={index === 0} muted loop playsinline poster={`/videos/posters/${slide.file}.jpg`}>
-            <source src={`/videos/hero/${slide.file}.webm`} type="video/webm" />
+            {slide.file === "rooftop-plant" && <source src={`/videos/hero/${slide.file}.webm`} type="video/webm" />}
             <source src={`/videos/hero/${slide.file}.mp4`} type="video/mp4" />
           </video>
         </div>
@@ -54,6 +54,7 @@ const loop = [...clients, ...clients];
       <p class="mt-5 max-w-2xl text-lg text-white/85">
         Formerly Gafoor Engineering Services. More than 200 projects and 31 HVAC and electro-mechanical engineers, from Peshawar to Karachi.
       </p>
+      <p class="hero-caption" data-hero-caption>{slides[0].caption}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn" href="/products">View Products</a>
         <a class="btn-ghost border-white text-white" href="/projects">See Projects</a>
@@ -63,6 +64,16 @@ const loop = [...clients, ...clients];
         <div class="stat"><b data-count="200" data-suffix="+">200+</b><span class="text-sm text-white/75">Projects</span></div>
         <div class="stat"><b data-count="31" data-suffix="+">31+</b><span class="text-sm text-white/75">HVAC engineers</span></div>
         <div class="stat"><b>PK</b><span class="text-sm text-white/75">Peshawar to Karachi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="wrap py-8">
+      <div class="film-row">
+        <figure class="film-card"><img src="/videos/posters/rooftop-plant.jpg" alt="Rooftop cooling towers and condensers in daylight" /><span>Rooftop Plant</span></figure>
+        <figure class="film-card"><img src="/videos/posters/vrf-outdoor.jpg" alt="Banks of outdoor VRF condensing units with refrigerant piping" /><span>VRF Outdoor Units</span></figure>
+        <figure class="film-card"><img src="/videos/posters/condenser.jpg" alt="Close view of an outdoor condensing unit fan" /><span>Outdoor Condensing Units</span></figure>
       </div>
     </div>
   </section>

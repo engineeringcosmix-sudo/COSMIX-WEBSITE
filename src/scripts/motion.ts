@@ -61,6 +61,7 @@ export function installMotion() {
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   if (!hero) return;
   const slides = [...hero.querySelectorAll<HTMLElement>("[data-slide]")];
+  const caption = hero.querySelector<HTMLElement>("[data-hero-caption]");
   const play = (index: number) => {
     slides.forEach((slide, slideIndex) => {
       slide.classList.toggle("is-on", slideIndex === index);
@@ -69,6 +70,7 @@ export function installMotion() {
       if (slideIndex === index && !reduce) video.play().catch(() => undefined);
       else video.pause();
     });
+    if (caption) caption.textContent = slides[index]?.dataset.caption || "";
   };
   let index = slides.findIndex((slide) => slide.classList.contains("is-on"));
   if (index < 0) index = 0;
@@ -77,5 +79,5 @@ export function installMotion() {
   window.setInterval(() => {
     index = (index + 1) % slides.length;
     play(index);
-  }, 8000);
+  }, 7000);
 }

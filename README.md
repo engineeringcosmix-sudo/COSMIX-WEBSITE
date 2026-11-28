@@ -21,7 +21,15 @@ Node.js 22 builds the pages. The host only needs Apache and PHP 8.1.
 
 ## Hero videos
 
-Background clips live in `public/videos/hero/`. Each clip has an `.mp4`, a `.webm`, and a poster at `public/videos/posters/<same-name>.jpg`. The home page lists those names in `src/pages/index.astro`. To use the owner’s footage, replace the three files for a name and keep the file name, or change the `slides` list to the new file name. Keep each file under about 3 MB at 720p. The clips shipping now are Mixkit stock (rooftop plant, site construction, outdoor condensing units), muted, looping, and covered by the Mixkit licence. The Internet Archive did not return the old WordPress video files.
+Background clips live in `public/videos/hero/`. Each clip has an `.mp4` and a poster at `public/videos/posters/<same-name>.jpg`. The rooftop clip also has a `.webm`. The home page lists those names in `src/pages/index.astro`. To use the owner’s footage, replace the files for a name and keep the file name, or change the `slides` list to the new file name. Keep each file under about 3 MB at 720p.
+
+The clips shipping now show equipment only, in daylight, with no people in frame:
+
+- `rooftop-plant` — Mixkit “Aerial view of a building’s air conditioning system” (id 49185). Mixkit licence.
+- `vrf-outdoor` — Pexels “Aerial view of industrial rooftops” (id 40814379), outdoor condensing units and refrigerant piping. Pexels licence.
+- `condenser` — Pexels “Outdoor air conditioning unit in operation” (id 41269610). Pexels licence.
+
+No freely licensed clip was found for testing and balancing instruments, refrigerant recovery, a chilled-water plant room, crane or forklift unloading of a chiller, or an AUX VRF installation. Public AUX promotional video was not available to reuse. The AUX range page shows the catalogue photo of the ARV 7 Series beside the generic VRF rooftop, with the caption “AUX VRF Systems” on that page only. CLIVET is not labelled as VRF.
 
 ## Deploy on Hostinger
 
