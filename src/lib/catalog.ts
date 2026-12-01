@@ -8,6 +8,9 @@ import siteJson from "../data/site.json";
 import imagesJson from "../data/company-images.json";
 import partnersJson from "../data/partners.json";
 import testimonialsJson from "../data/testimonials.json";
+import { SHOW_LUKO } from "../site.config";
+
+export { SHOW_LUKO };
 
 export type BrandId = "aux" | "clivet" | "dehumidifiers";
 
@@ -60,7 +63,7 @@ export const services = servicesJson;
 export const projects = projectsJson;
 export const testimonials = testimonialsJson;
 
-export const brands: BrandInfo[] = [
+const everyBrand: BrandInfo[] = [
   {
     id: "aux",
     name: "AUX",
@@ -89,6 +92,9 @@ export const brands: BrandInfo[] = [
   },
 ];
 
+/** Brands linked and built on the public site. LUKO is omitted while SHOW_LUKO is false. */
+export const brands: BrandInfo[] = everyBrand.filter((brand) => SHOW_LUKO || brand.id !== "dehumidifiers");
+
 const catalogs: Record<BrandId, Product[]> = {
   aux: auxJson as Product[],
   clivet: clivetJson as Product[],
@@ -100,7 +106,7 @@ export function isBrand(value: string): value is BrandId {
 }
 
 export function brandInfo(id: BrandId): BrandInfo {
-  const brand = brands.find((item) => item.id === id);
+  const brand = everyBrand.find((item) => item.id === id);
   if (!brand) throw new Error(`Unknown brand ${id}`);
   return brand;
 }
@@ -110,7 +116,7 @@ export function productsFor(brand: BrandId): Product[] {
 }
 
 export function allProducts(): Product[] {
-  return [...catalogs.aux, ...catalogs.clivet, ...catalogs.dehumidifiers];
+  return brands.flatMap((brand) => catalogs[brand.id]);
 }
 
 export function categoriesFor(brand: BrandId) {

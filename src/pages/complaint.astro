@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { site } from "../lib/catalog";
+import { SHOW_LUKO, site } from "../lib/catalog";
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
 const afterSales = site.phones.find((phone) => phone.label === "After-Sales");
 const brands = [
   { value: "AUX", label: "AUX" },
   { value: "CLIVET", label: "CLIVET" },
-  { value: "LUKO", label: "LUKO" },
+  ...(SHOW_LUKO ? [{ value: "LUKO", label: "LUKO" }] : []),
   { value: "OTHER", label: "Other" },
 ];
 ---
@@ -51,7 +51,7 @@ const brands = [
           </select>
         </label>
         <label class="grid gap-1 text-sm font-semibold">Unit type
-          <input name="unitType" class="field" placeholder="For example cassette, chiller, dehumidifier" />
+          <input name="unitType" class="field" placeholder={SHOW_LUKO ? "For example cassette, chiller, dehumidifier" : "For example cassette, chiller, rooftop"} />
         </label>
         <label class="grid gap-1 text-sm font-semibold">Model <span class="font-normal text-muted">(optional)</span>
           <input name="model" class="field" />
@@ -70,7 +70,7 @@ const brands = [
         <textarea required name="problemDescription" rows="5" class="field"></textarea>
       </label>
       <label class="grid gap-1 text-sm font-semibold">Photos <span class="font-normal text-muted">(optional, up to 3, JPEG, PNG or WEBP)</span>
-        <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="field" />
+        <input name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple class="field" />
       </label>
       <label class="grid gap-1 text-sm font-semibold">Video <span class="font-normal text-muted">(optional MP4, up to 50 MB)</span>
         <input name="video" type="file" accept="video/mp4,.mp4" class="field" />

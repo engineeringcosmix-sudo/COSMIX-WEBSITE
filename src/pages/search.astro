@@ -2,12 +2,14 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { brands, productsFor } from "../lib/catalog";
+import { SHOW_LUKO, brands, productsFor } from "../lib/catalog";
 ---
 
 <Base
   title="Search products"
-  description="Search AUX, CLIVET and industrial dehumidifier series supplied by Cosmix Engineering."
+  description={SHOW_LUKO
+    ? "Search AUX, CLIVET and industrial dehumidifier series supplied by Cosmix Engineering."
+    : "Search AUX and CLIVET series supplied by Cosmix Engineering."}
   path="/search"
 >
   <PageHero
@@ -18,7 +20,7 @@ import { brands, productsFor } from "../lib/catalog";
   <section class="wrap py-10" data-search>
     <label class="grid gap-2 text-sm font-semibold">
       Search
-      <input data-input class="min-h-12 rounded-full border border-line px-4 font-normal" type="search" placeholder="Try VRF, chiller, cassette, rooftop, dehumidifier" />
+      <input data-input class="min-h-12 rounded-full border border-line px-4 font-normal" type="search" placeholder={SHOW_LUKO ? "Try VRF, chiller, cassette, rooftop, dehumidifier" : "Try VRF, chiller, cassette, rooftop"} />
     </label>
     <p class="mt-3 text-sm text-muted" data-count></p>
     <div class="mt-8 grid gap-12">

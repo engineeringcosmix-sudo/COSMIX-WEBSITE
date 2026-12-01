@@ -1,12 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SHOW_LUKO } from "../lib/catalog";
 import PageHero from "../components/PageHero.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 ---
 
 <Base
   title="Request a quote"
-  description="Ask Cosmix Engineering for a quotation on air conditioning, chillers, heat pumps or industrial dehumidifiers."
+  description={SHOW_LUKO
+    ? "Ask Cosmix Engineering for a quotation on air conditioning, chillers, heat pumps or industrial dehumidifiers."
+    : "Ask Cosmix Engineering for a quotation on air conditioning, chillers or heat pumps."}
   path="/quote"
 >
   <PageHero

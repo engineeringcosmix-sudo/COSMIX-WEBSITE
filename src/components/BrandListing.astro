@@ -20,6 +20,19 @@ const categories = categoriesFor(brand.id);
       </p>
     )}
   </PageHero>
+  {brand.id === "aux" && (
+    <section class="wrap grid items-center gap-6 py-10 lg:grid-cols-[1.4fr_0.8fr]" data-reveal>
+      <figure class="film-card">
+        <img src="/videos/posters/vrf-outdoor.jpg" alt="Outdoor VRF condensing units and refrigerant piping" />
+        <span>AUX VRF Systems</span>
+      </figure>
+      <a href="/brands/aux/arv-7-series" class="panel no-underline">
+        <img src="/images/products/aux/arv-7-series/view-1.webp" alt="AUX ARV 7 Series outdoor unit" class="h-48 w-full object-contain" />
+        <p class="mt-3 font-serif text-2xl">AUX ARV 7 Series</p>
+        <p class="mt-1 text-sm text-muted">The VRF outdoor range. This caption sits on the AUX range only.</p>
+      </a>
+    </section>
+  )}
   <div class="wrap py-8" data-listing>
     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>

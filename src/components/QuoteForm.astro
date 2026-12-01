@@ -1,5 +1,5 @@
 ---
-import { site, whatsappLink } from "../lib/catalog";
+import { SHOW_LUKO, site, whatsappLink } from "../lib/catalog";
 
 interface Props {
   mode?: "contact" | "quote";
@@ -57,9 +57,11 @@ const quote = mode === "quote";
         <option value="CLIVET_ROOFTOP">Rooftop packages</option>
         <option value="CLIVET_AHU">Air handling and fresh air</option>
       </optgroup>
-      <optgroup label="LUKO">
-        <option value="LUKO_DEHUMIDIFIER">Dehumidifiers</option>
-      </optgroup>
+      {SHOW_LUKO && (
+        <optgroup label="LUKO">
+          <option value="LUKO_DEHUMIDIFIER">Dehumidifiers</option>
+        </optgroup>
+      )}
       <optgroup label="HOLTOP">
         <option value="HOLTOP_AHU">Air handling units</option>
       </optgroup>
