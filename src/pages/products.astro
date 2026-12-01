@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { brands } from "../lib/catalog";
+import { SHOW_LUKO, brands } from "../lib/catalog";
 
 const categories = [
   "Air handling units",
@@ -15,21 +15,25 @@ const categories = [
   "Energy recovery",
   "Exhaust fans and purification",
   "Ducted air conditioners",
-  "Dehumidifiers, under LUKO",
+  ...(SHOW_LUKO ? ["Dehumidifiers, under LUKO"] : []),
 ];
 ---
 
 <Base
   title="Products"
-  description="AUX, CLIVET and LUKO product sections from Cosmix Engineering. VRF is listed with AUX. CLIVET covers chillers, heat pumps, rooftop packages and air handling."
+  description={SHOW_LUKO
+    ? "AUX, CLIVET and LUKO product sections from Cosmix Engineering. VRF is listed with AUX. CLIVET covers chillers, heat pumps, rooftop packages and air handling."
+    : "AUX and CLIVET product sections from Cosmix Engineering. VRF is listed with AUX. CLIVET covers chillers, heat pumps, rooftop packages and air handling."}
   path="/products"
 >
   <PageHero
     eyebrow="Products"
     title="Equipment for the HVACR and MEP Division"
-    lede="Three brand sections. AUX, CLIVET and LUKO each keep their own catalogue."
+    lede={SHOW_LUKO
+      ? "Three brand sections. AUX, CLIVET and LUKO each keep their own catalogue."
+      : "Two brand sections. AUX and CLIVET each keep their own catalogue."}
   />
-  <section class="section wrap grid gap-4 lg:grid-cols-3" data-reveal>
+  <section class:list={["section wrap grid gap-4", brands.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2"]} data-reveal>
     {
       brands.map((brand) => (
         <article data-brand={brand.id} class="brand-rule panel">

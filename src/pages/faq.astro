@@ -1,12 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
-import { site } from "../lib/catalog";
+import { SHOW_LUKO, site } from "../lib/catalog";
 
 const faqs = [
   {
     q: "Which brands does Cosmix supply?",
-    a: "Cosmix supplies AUX air conditioning, CLIVET chillers, heat pumps, rooftops and air handlers, and industrial dehumidifiers.",
+    a: SHOW_LUKO
+      ? "Cosmix supplies AUX air conditioning, CLIVET chillers, heat pumps, rooftops and air handlers, and industrial dehumidifiers."
+      : "Cosmix supplies AUX air conditioning, and CLIVET chillers, heat pumps, rooftops and air handlers.",
   },
   {
     q: "Do you supply VRF systems?",

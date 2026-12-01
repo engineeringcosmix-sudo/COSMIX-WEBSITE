@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { brands, productsFor, services } from "../lib/catalog";
+import { SHOW_LUKO, brands, productsFor, services } from "../lib/catalog";
 import projects from "../data/projects.json";
 import { organizationLd } from "../lib/seo";
 
@@ -12,7 +12,7 @@ const slides = [
 const featured = [
   productsFor("aux").find((item) => item.slug === "arv-7-series"),
   productsFor("clivet").find((item) => item.slug === "spinchiller4"),
-  productsFor("dehumidifiers").find((item) => item.slug === "luko-desiccant-fd-d210k-d320k"),
+  SHOW_LUKO ? productsFor("dehumidifiers").find((item) => item.slug === "luko-desiccant-fd-d210k-d320k") : undefined,
 ].filter((item) => Boolean(item));
 const clients = [
   ["01", "Hasham Towel"],
@@ -79,7 +79,7 @@ const loop = [...clients, ...clients];
   </section>
 
   <section class="bg-[#0c1e33] text-white">
-    <div class="wrap grid md:grid-cols-3">
+    <div class:list={["wrap grid", brands.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"]}>
       {
         brands.map((brand) => (
           <a class="border-t border-white/10 px-1 py-6 no-underline md:border-t-0 md:border-l md:px-6 first:md:border-l-0" href={brand.href}>
@@ -122,7 +122,7 @@ const loop = [...clients, ...clients];
       <div class="slider-head">
         <div>
           <p class="eyebrow text-copper-bright">Products</p>
-          <h2 class="mt-2 font-serif text-4xl">Three Ranges, Kept Separate</h2>
+          <h2 class="mt-2 font-serif text-4xl">{brands.length > 2 ? "Three Ranges, Kept Separate" : "Two Ranges, Kept Separate"}</h2>
         </div>
         <div class="flex gap-2">
           <button class="icon-btn border-white/30 bg-transparent text-white" type="button" data-prev aria-label="Previous product">←</button>

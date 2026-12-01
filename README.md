@@ -19,6 +19,10 @@ node scripts/check-client-bundle.mjs  # fails if Hub secrets are in the browser 
 
 Node.js 22 builds the pages. The host only needs Apache and PHP 8.1.
 
+## LUKO dehumidifiers
+
+`SHOW_LUKO` in `src/site.config.ts` is `false`. While it is false the public site does not build `/brands/dehumidifiers` or any LUKO product page, so those URLs are absent from the sitemap and return the site 404. The line is also left out of the home brand strip and product slider, the products page, search, the footer, the quote range menu, and the complaint brand list. The catalogue file, images, and page components stay in the repo. Set `SHOW_LUKO` to `true` and run `npm run build` to publish the line again. AUX and CLIVET do not use this flag.
+
 ## Hero videos
 
 Background clips live in `public/videos/hero/`. Each clip has an `.mp4` and a poster at `public/videos/posters/<same-name>.jpg`. The rooftop clip also has a `.webm`. The home page lists those names in `src/pages/index.astro`. To use the owner’s footage, replace the files for a name and keep the file name, or change the `slides` list to the new file name. Keep each file under about 3 MB at 720p.
@@ -57,7 +61,7 @@ The canonical URL is set to `https://cosmixengineering.com` in `astro.config.mjs
 
 `/contact` posts JSON to `/api/lead`. `/quote` posts multipart form data to `/api/quote`, including an optional Excel or PDF bill of quantities up to 15 MB. The website server signs the raw body and calls Hub at `/api/v1/public/leads` or `/api/v1/public/quote-requests`. The browser never sees the API key or the HMAC secret.
 
-The range menu keeps AUX, CLIVET, LUKO, HOLTOP and Services in separate groups. A honeypot field and, when `PUBLIC_TURNSTILE_SITE_KEY` is set, a Turnstile widget are included. UTM parameters from the landing visit are stored for the session and sent with the form.
+The range menu keeps AUX, CLIVET, HOLTOP and Services in separate groups. LUKO is included in that menu only while `SHOW_LUKO` is true. A honeypot field and, when `PUBLIC_TURNSTILE_SITE_KEY` is set, a Turnstile widget are included. UTM parameters from the landing visit are stored for the session and sent with the form.
 
 Sales calls and the site-wide WhatsApp button use +92 333 3152331. After-sales calls and complaint WhatsApp use +92 343 8248687. Clicks on `wa.me` links are posted to `/api/wa-click`.
 
@@ -99,6 +103,6 @@ These live in `src/data/owner-todos.json`. The public site does not print them.
 | --- | --- | --- |
 | AUX | 44, including VRF | `/brands/aux` |
 | CLIVET | 20, no VRF | `/brands/clivet` |
-| LUKO dehumidifiers | 7 | `/brands/dehumidifiers` |
+| LUKO dehumidifiers | 7, hidden while `SHOW_LUKO` is false | `/brands/dehumidifiers` |
 
 Product pages follow the approved layout: breadcrumb, gallery, title and short points, capacity boxes, one Request a quote button, overview, feature cards, capacity line-up, same-brand related products, and an enquiry strip. There is no downloads tab, no catalogue button, and no EER/COP/SEER table.
